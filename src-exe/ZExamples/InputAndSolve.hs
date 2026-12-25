@@ -2,7 +2,7 @@ module InputAndSolve(inputAndSolve) where
 
 import Data.Maybe(isJust, fromJust)
 
-import Visualizator
+--import Visualizator
 import InputCube(bandagedCubeScratchIO)
 
 import Bandaged(BandagedCube(..))
@@ -16,8 +16,8 @@ import Data.Word(Word8)
 inputAndSolve :: Word8 -> IO ()
 inputAndSolve n = do
 
-    (bc, scheme) <- bandagedCubeScratchIO
-    --(bc, _) <- bandagedCubeScratchIO
+    --(bc, scheme) <- bandagedCubeScratchIO
+    (bc, _) <- bandagedCubeScratchIO
 
     --manimRecomendedVisualizer (stdCube bc) scheme (Algorithm [])
 
@@ -34,4 +34,4 @@ inputAndSolve n = do
         then (putStrLn ("\n" ++ (show (fromJust possibleSolution))))
         else (putStrLn "The cube is unsolvable. Please, check the input:\n")
 
-    manimRecomendedVisualizer (stdCube bc) scheme alg
+    --manimRecomendedVisualizer (stdCube bc) scheme alg

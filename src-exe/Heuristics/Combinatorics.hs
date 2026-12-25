@@ -10,7 +10,12 @@ import Data.Maybe(fromJust)
 baseToNum :: [Int]                  -- ^ Base multiplicators in decreasing order
             -> [Int]                -- ^ Elements (each must be < than its multiplicator to be injective)
             -> Int
-baseToNum b els = sum $ zipWith (*) b els
+--baseToNum b els = sum $ zipWith (*) b els
+baseToNum = go 0
+    where
+        go :: Int -> [Int] -> [Int] -> Int
+        go acc (x:xs) (y:ys) = go (acc + x * y) xs ys
+        go acc _ _ = acc
 
 -- | Recieves base elements and number, writes the number in that base
 numToBase :: [Int]                  -- ^ Base multiplicators in decreasing order (can't be lazy)

@@ -122,11 +122,8 @@ nextLayer :: HPiece                  -- ^ Type of piece that is being calculated
 nextLayer p 0 _ = [(properKey p newSolvedCube, 0)]
 nextLayer p cd (ppv, pv) = map (\i -> (i , cd)) adjCubesNewI
     where
-        -- zip the numbers with their indices
-        indexPV = V.zip (V.fromList [0 .. V.length pv - 1]) pv
-
-        -- select indices of the last layer
-        indexLL = (V.toList . (V.map fst) . (V.filter (\t -> snd t == cd - 1))) indexPV
+        -- select indices of the last layer (opt)
+        indexLL = V.toList (V.elemIndices (cd - 1) pv)
 
         -- recompose the cubes
         indexCubes = map (recompose p) indexLL

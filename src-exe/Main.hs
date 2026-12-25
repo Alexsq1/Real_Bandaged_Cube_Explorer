@@ -9,6 +9,6 @@ main :: IO ()
 main = do
     putStrLn "Wellcome to Real Bandaged Cube Explorer!"
 
-    let d = 6
+    let d = 8
     genPDBsIfMissing d
     --InputAndSolve.inputAndSolve d

@@ -45,4 +45,5 @@ fileName p d =
 readPDB :: String -> IO (Vector8)
 readPDB fname = do
    vBS <- BS.readFile fname
-   return (V.fromList (BS.unpack vBS))
+   pure $! V.generate (BS.length vBS) (BS.index vBS)
+-- Possible bottle-neck. Unnecesary conversions between BS and vector. Change to Vector Storable and ForeignPointer
